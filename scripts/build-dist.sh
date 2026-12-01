@@ -30,7 +30,6 @@ js/tom-select.min.js
 js/prism.js
 js/prism-sql.min.js
 js/fflate.min.js
-js/FileSaver.min.js
 js/codejar.js
 js/sqlite3.js
 js/sqlite3.wasm

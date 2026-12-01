@@ -8,6 +8,21 @@ function quoteIdentifier(name) {
     return '"' + name.replace(/"/g, '""') + '"';
 }
 
+// Trigger a download of a Blob using the native anchor+object-URL API. The URL
+// is revoked lazily: revoking it immediately can cancel the download in some
+// browsers, and large exports take a while to save.
+function saveBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 40000);
+}
+
 let worker = null;
 let nextMessageId = 0;
 const pendingMessages = new Map();
@@ -685,7 +700,7 @@ function blobCell(bytes) {
     downloadLink.textContent = `Download (${formatBytes(bytes.length)})`;
     downloadLink.addEventListener("click", (event) => {
         event.preventDefault();
-        saveAs(new Blob([bytes]), "blob");
+        saveBlob(new Blob([bytes]), "blob");
     });
     td.append(downloadLink);
     return td;
@@ -858,9 +873,9 @@ async function exportDatabase(zipped) {
         const sqliteName = databaseFileName(".sqlite");
         if (zipped) {
             const zip = await zipFiles({ [sqliteName]: new Uint8Array(buffer) });
-            saveAs(new Blob([zip], { type: "application/zip" }), databaseFileName(".zip"));
+            saveBlob(new Blob([zip], { type: "application/zip" }), databaseFileName(".zip"));
         } else {
-            saveAs(new Blob([buffer], { type: "application/vnd.sqlite3" }), sqliteName);
+            saveBlob(new Blob([buffer], { type: "application/vnd.sqlite3" }), sqliteName);
         }
     } catch (e) {
         showError(e.message || e);
@@ -881,7 +896,7 @@ async function exportAllToCsv() {
             files[tableName + ".csv"] = fflate.strToU8(arrayToCsv(exportedRows));
         }
 
-        saveAs(new Blob([await zipFiles(files)]), "exported_all_db.zip");
+        saveBlob(new Blob([await zipFiles(files)]), "exported_all_db.zip");
     } catch (e) {
         showError(e.message || e);
     }
@@ -895,7 +910,7 @@ async function exportSelectedTableToCsv() {
     const exportedRows = await exportCsvTable(tableName);
     if (exportedRows != null) {
         const blob = new Blob([arrayToCsv(exportedRows)], {type: "text/plain;charset=utf-8"});
-        saveAs(blob, "exported_" + tableName.toLowerCase() + "_db.csv");
+        saveBlob(blob, "exported_" + tableName.toLowerCase() + "_db.csv");
     }
 
     setIsLoading(false);
@@ -909,7 +924,7 @@ async function exportQueryTableToCsv() {
     if (exportedRows != null) {
         const blob = new Blob([arrayToCsv(exportedRows)], {type: "text/plain;charset=utf-8"});
         // The query need not target a single table, so name the file after the DB.
-        saveAs(blob, databaseFileName(".csv"));
+        saveBlob(blob, databaseFileName(".csv"));
     }
 
     setIsLoading(false);

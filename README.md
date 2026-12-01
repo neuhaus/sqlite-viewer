@@ -93,13 +93,13 @@ Build the same archive locally with `make deps` (once) and then `make release`.
 - Using the official [sqlite3-wasm](https://sqlite.org/wasm/doc/trunk/index.md) for parsing sqlite files.
 - Can handle SQLite files in ZIP files, thanks to [fflate](https://github.com/101arrowz/fflate).
 - Enjoy query editing with SQL syntax highlighting thanks to [CodeJar](https://medv.io/codejar/) and [PrismJS](https://prismjs.com/).
-- Also: [Bootstrap](https://getbootstrap.com/) 5.3.9, [Tom Select](https://tom-select.js.org/) and [FileSaver.js](https://github.com/eligrey/FileSaver.js/).
+- Also: [Bootstrap](https://getbootstrap.com/) 5.3.9 and [Tom Select](https://tom-select.js.org/).
 
 ## License
 
 Licensed under the Apache License, Version 2.0 — see [LICENSE.md](LICENSE.md) for details.
 
 The bundled third-party libraries keep their own licenses: Bootstrap (MIT),
-Tom Select (Apache-2.0), PrismJS (MIT), CodeJar (MIT), fflate (MIT),
-FileSaver.js (MIT) and sqlite3-wasm (SQLite is public domain; the bundled
-Emscripten glue is MIT/NCSA).
+Tom Select (Apache-2.0), PrismJS (MIT), CodeJar (MIT), fflate (MIT) and
+sqlite3-wasm (SQLite is public domain; the bundled Emscripten glue is
+MIT/NCSA).

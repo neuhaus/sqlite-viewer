@@ -91,25 +91,24 @@ prism() {
 
 fflate() {
     # Zip read/write; smaller and faster than JSZip for our use.
-    fetch "https://cdn.jsdelivr.net/npm/fflate@0.8.2/umd/index.js" \
-        "c3b34f2e9f5e74d4d7d64e01cac7a0c01954c6c406414d42185c7b53d6875ddf" \
+    fetch "https://cdn.jsdelivr.net/npm/fflate@0.8.3/umd/index.js" \
+        "462ef8041fc970e3615a20a9dd2b2e3047a073b2da729ef4f02b634bba8b7b83" \
         "js/fflate.min.js"
 }
 
-filesaver() {
-    fetch "https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js" \
-        "c68874cbaa2fd1650b7d770b328680ea765fb3376023cc3608427fde4f0d0481" \
-        "js/FileSaver.min.js"
-}
-
 codejar() {
-    fetch "https://cdn.jsdelivr.net/npm/codejar@4.3.0/dist/codejar.js" \
-        "faccc44189de38c2e36288749e2c4db73d7c3a4322ea3c42704388fccd82f96e" \
+    fetch "https://cdn.jsdelivr.net/npm/codejar@5.0.0/dist/codejar.js" \
+        "18c2061a1b1feb55730cff9557fafe68adafb0fc9d208f45524c17238a9b658d" \
         "js/codejar.js"
     # codejar ships as an ES module; expose it as a global for classic scripts.
-    sed 's/^export function CodeJar/function CodeJar/' "$ROOT/js/codejar.js" \
-        > "$ROOT/js/codejar.js.tmp"
-    printf 'window.CodeJar = CodeJar;\n' >> "$ROOT/js/codejar.js.tmp"
+    sed -e 's/^export function CodeJar/function CodeJar/' \
+        -e 's/^export { CodeJar };$/window.CodeJar = CodeJar;/' \
+        "$ROOT/js/codejar.js" > "$ROOT/js/codejar.js.tmp"
+    if grep -q '^export' "$ROOT/js/codejar.js.tmp"; then
+        rm -f "$ROOT/js/codejar.js.tmp"
+        echo "error: unexpected codejar module format (still has exports)" >&2
+        exit 1
+    fi
     mv "$ROOT/js/codejar.js.tmp" "$ROOT/js/codejar.js"
 }
 
@@ -139,7 +138,6 @@ main() {
     tom_select
     prism
     fflate
-    filesaver
     codejar
     sqlite_wasm
     echo "All external assets downloaded successfully."
