@@ -93,7 +93,7 @@ Build the same archive locally with `make deps` (once) and then `make release`.
 - Using the official [sqlite3-wasm](https://sqlite.org/wasm/doc/trunk/index.md) for parsing sqlite files.
 - Can handle SQLite files in ZIP files, thanks to [fflate](https://github.com/101arrowz/fflate).
 - Enjoy query editing with SQL syntax highlighting thanks to [CodeJar](https://medv.io/codejar/) and [PrismJS](https://prismjs.com/).
-- Also: [Bootstrap](https://getbootstrap.com/) 5.3.8, [Tom Select](https://tom-select.js.org/) and [FileSaver.js](https://github.com/eligrey/FileSaver.js/).
+- Also: [Bootstrap](https://getbootstrap.com/) 5.3.9, [Tom Select](https://tom-select.js.org/) and [FileSaver.js](https://github.com/eligrey/FileSaver.js/).
 
 ## License
 
